@@ -1,0 +1,76 @@
+/* Сбрасываем отступы и padding для всех элементов */
+* {
+  padding: 0; /* Убираем внутренние отступы */
+  margin: 0; /* Убираем внешние отступы */
+  box-sizing: border-box; /* Размер элемента включает padding и border */
+  transition: all .4s ease; /* Плавные переходы для всех свойств */
+  -webkit-transition: all .4s ease; /* Префикс для WebKit браузеров */
+  -moz-transition: all .4s ease; /* Префикс для Firefox */
+  -ms-transition: all .4s ease; /* Префикс для IE */
+  -o-transition: all .4s ease; /* Префикс для Opera */
+}
+
+/* Стили для тела документа */
+body {
+  background-color: rgb(2, 31, 2); /* Темно-зеленый фон */
+  display: flex; /* Включаем flexbox */
+  align-items: center; /* Выравниваем по вертикали */
+  justify-content: center; /* Выравниваем по горизонтали */
+  padding: 70px; /* Внутренние отступы */
+}
+
+/* Контейнер для изображения с эффектом */
+.box {
+  position: relative; /* Относительное позиционирование */
+  width: 400px; /* Ширина контейнера */
+  height: 400px; /* Высота контейнера */
+  display: inline-block; /* Строчно-блочное отображение */
+  border-radius: 25px; /* Закругленные углы */
+  -webkit-border-radius: 25px; /* Префикс для WebKit */
+  -moz-border-radius: 25px; /* Префикс для Firefox */
+  -ms-border-radius: 25px; /* Префикс для IE */
+  -o-border-radius: 25px; /* Префикс для Opera */
+  border: 5px solid goldenrod; /* Золотая рамка */
+  overflow: hidden; /* Скрываем выходящее за границы */
+  cursor: pointer; /* Курсор-указатель при наведении */
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.8); /* Тень */
+}
+
+/* Стили для основного изображения */
+img {
+  width: 100%; /* Ширина 100% от родителя */
+  height: 100%; /* Высота 100% от родителя */
+}
+
+/* Накладываемый слой с вторым изображением */
+.wrap {
+  position: absolute; /* Абсолютное позиционирование */
+  top: 0; /* Прижимаем к верху */
+  right: 0; /* Прижимаем к правому краю */
+  left: 0; /* Прижимаем к левому краю */
+  bottom: 0; /* Прижимаем к низу */
+  background: url(images/2.jpg); /* Фоновое изображение */
+  transform: translateY(-100%); /* Сдвигаем вверх за пределы контейнера */
+  -webkit-transform: translateY(-100%); /* Префикс для WebKit */
+  -moz-transform: translateY(-100%); /* Префикс для Firefox */
+  -ms-transform: translateY(-100%); /* Префикс для IE */
+  -o-transform: translateY(-100%); /* Префикс для Opera */
+}
+
+/* Анимация при наведении на контейнер - показываем второй слой */
+.box:hover .wrap {
+  transform: translateY(0%); /* Возвращаем на место */
+  -webkit-transform: translateY(0%); /* Префикс для WebKit */
+  -moz-transform: translateY(0%); /* Префикс для Firefox */
+  -ms-transform: translateY(0%); /* Префикс для IE */
+  -o-transform: translateY(0%); /* Префикс для Opera */
+}
+
+/* Анимация при наведении - сдвигаем основное изображение */
+.box:hover img {
+  transform: translateY(100%); /* Сдвигаем вниз за пределы контейнера */
+  -webkit-transform: translateY(100%); /* Префикс для WebKit */
+  -moz-transform: translateY(100%); /* Префикс для Firefox */
+  -ms-transform: translateY(100%); /* Префикс для IE */
+  -o-transform: translateY(100%); /* Префикс для Opera */
+}
